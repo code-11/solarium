@@ -1,0 +1,301 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scenes/main_menu/main_menu.gd" id="Script_mainmenu"]
+[ext_resource type="Shader" path="res://shaders/dusk_sky.gdshader" id="Shader_duskysky"]
+[ext_resource type="Shader" path="res://shaders/campfire_glow.gdshader" id="Shader_campfireglow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("Shader_duskysky")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
+shader = ExtResource("Shader_campfireglow")
+
+[sub_resource type="Gradient" id="Gradient_emberdot"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.75, 1, 1, 0.55, 0.15, 1, 0.5, 0.08, 0.03, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_emberdot"]
+gradient = SubResource("Gradient_emberdot")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_embercolor"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 1, 1, 0.35, 0.05, 1, 0.3, 0.05, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_embercolor"]
+gradient = SubResource("Gradient_embercolor")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_embers"]
+emission_shape = 2
+emission_box_extents = Vector3(60, 6, 1)
+direction = Vector3(0, -1, 0)
+spread = 18.0
+gravity = Vector3(0, -14, 0)
+initial_velocity_min = 30.0
+initial_velocity_max = 65.0
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+scale_min = 0.4
+scale_max = 1.0
+turbulence_enabled = true
+turbulence_noise_strength = 1.4
+turbulence_noise_scale = 2.5
+color_ramp = SubResource("GradientTexture1D_embercolor")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="SystemFont" id="SystemFont_title"]
+font_names = PackedStringArray("Cinzel Decorative", "Cinzel", "IM Fell English SC", "Trajan Pro", "Georgia", "Times New Roman", "Serif")
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("EB Garamond", "Garamond", "IM Fell English", "Georgia", "Times New Roman", "Serif")
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font = SubResource("SystemFont_title")
+font_size = 68
+font_color = Color(0.92, 0.85, 0.68, 1)
+outline_size = 6
+outline_color = Color(0.05, 0.03, 0.02, 0.8)
+shadow_size = 8
+shadow_color = Color(0, 0, 0, 0.6)
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="LabelSettings" id="LabelSettings_subtitle"]
+font = SubResource("SystemFont_body")
+font_size = 22
+font_color = Color(0.75, 0.68, 0.58, 0.9)
+outline_size = 3
+outline_color = Color(0.05, 0.03, 0.02, 0.6)
+shadow_size = 4
+shadow_color = Color(0, 0, 0, 0.5)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_normal"]
+bg_color = Color(0.086, 0.063, 0.047, 0.85)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.32, 0.22, 0.12, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hover"]
+bg_color = Color(0.13, 0.09, 0.06, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.78, 0.47, 0.18, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+shadow_color = Color(0.85, 0.45, 0.1, 0.35)
+shadow_size = 6
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.06, 0.045, 0.03, 0.9)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.5, 0.32, 0.14, 0.9)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_disabled"]
+bg_color = Color(0.06, 0.055, 0.05, 0.5)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.18, 0.16, 0.14, 0.5)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+content_margin_left = 24.0
+content_margin_top = 10.0
+content_margin_right = 24.0
+content_margin_bottom = 10.0
+
+[node name="MainMenu" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("Script_mainmenu")
+
+[node name="Background" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_sky")
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 1, 1, 1)
+
+[node name="FarMountains" type="Polygon2D" parent="."]
+color = Color(0.11, 0.1, 0.16, 1)
+polygon = PackedVector2Array(0, 700, 140, 640, 300, 680, 460, 600, 620, 660, 800, 590, 980, 650, 1160, 610, 1340, 670, 1520, 600, 1700, 655, 1920, 620, 1920, 1080, 0, 1080)
+
+[node name="NearTreeline" type="Polygon2D" parent="."]
+color = Color(0.035, 0.03, 0.045, 1)
+polygon = PackedVector2Array(0, 900, 60, 820, 110, 900, 160, 780, 210, 900, 300, 760, 360, 900, 430, 800, 500, 900, 600, 770, 680, 900, 780, 790, 860, 900, 900, 950, 1000, 930, 1100, 950, 1200, 930, 1300, 950, 1380, 800, 1460, 900, 1540, 770, 1620, 900, 1700, 790, 1780, 900, 1850, 800, 1920, 880, 1920, 1080, 0, 1080)
+
+[node name="CampfireGlow" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_fire")
+offset_left = 870.0
+offset_top = 620.0
+offset_right = 1430.0
+offset_bottom = 1180.0
+color = Color(1, 1, 1, 1)
+
+[node name="CampfireLogs" type="Polygon2D" parent="."]
+color = Color(0.05, 0.035, 0.03, 1)
+polygon = PackedVector2Array(1110, 905, 1130, 880, 1150, 895, 1170, 875, 1190, 905, 1150, 912)
+
+[node name="WizardSilhouette" type="Polygon2D" parent="."]
+color = Color(0.02, 0.015, 0.02, 1)
+polygon = PackedVector2Array(1000, 905, 955, 895, 950, 845, 970, 815, 980, 810, 982, 805, 978, 797, 985, 755, 1000, 730, 1015, 755, 1022, 797, 1018, 805, 1020, 810, 1030, 815, 1050, 845, 1045, 895)
+
+[node name="Embers" type="GPUParticles2D" parent="."]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(1150, 880)
+amount = 36
+lifetime = 2.6
+preprocess = 1.5
+process_material = SubResource("ParticleProcessMaterial_embers")
+texture = SubResource("GradientTexture2D_emberdot")
+
+[node name="TitleBlock" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+offset_top = 70.0
+offset_bottom = 230.0
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+text = "SOLARIUM"
+label_settings = SubResource("LabelSettings_title")
+
+[node name="SubtitleLabel" type="Label" parent="TitleBlock"]
+unique_name_in_owner = true
+layout_mode = 2
+horizontal_alignment = 1
+text = "a wizard's vigil at dusk"
+label_settings = SubResource("LabelSettings_subtitle")
+
+[node name="MenuBox" type="VBoxContainer" parent="."]
+unique_name_in_owner = true
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 110.0
+offset_top = -360.0
+offset_right = 430.0
+offset_bottom = -90.0
+theme_override_constants/separation = 16
+
+[node name="NewGameButton" type="Button" parent="MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.62, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.7, 0.6, 0.45, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hover")
+text = "Begin the Journey"
+
+[node name="ContinueButton" type="Button" parent="MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.62, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.7, 0.6, 0.45, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_colors/font_disabled_color = Color(0.4, 0.36, 0.3, 0.6)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hover")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_disabled")
+text = "Continue"
+
+[node name="SettingsButton" type="Button" parent="MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.62, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.7, 0.6, 0.45, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hover")
+text = "Settings"
+
+[node name="QuitButton" type="Button" parent="MenuBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.77, 0.62, 1)
+theme_override_colors/font_hover_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_colors/font_pressed_color = Color(0.7, 0.6, 0.45, 1)
+theme_override_colors/font_focus_color = Color(0.95, 0.75, 0.4, 1)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 22
+theme_override_styles/normal = SubResource("StyleBoxFlat_normal")
+theme_override_styles/hover = SubResource("StyleBoxFlat_hover")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_hover")
+text = "Exit"
+
+[node name="VersionLabel" type="Label" parent="."]
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -230.0
+offset_top = -46.0
+offset_right = -24.0
+offset_bottom = -16.0
+theme_override_colors/font_color = Color(0.55, 0.5, 0.45, 0.55)
+theme_override_fonts/font = SubResource("SystemFont_body")
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 2
+text = "v0.1.0 — pre-alpha"
+
+[connection signal="pressed" from="MenuBox/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="MenuBox/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="MenuBox/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MenuBox/QuitButton" to="." method="_on_quit_button_pressed"]
