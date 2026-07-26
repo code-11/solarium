@@ -4,6 +4,7 @@ signal resource_changed(resource_name: String, value: int)
 signal node_changed(node_id: String)
 
 const SAVE_PATH := "res://savegame.json"
+const DEFAULT_NODE_ID := "arrival"
 
 const DEFAULT_RESOURCES: Dictionary = {
 	"firewood": 3,
@@ -22,7 +23,7 @@ var max_resources: Dictionary = {
 }
 
 var resources: Dictionary = DEFAULT_RESOURCES.duplicate()
-var current_node_id: String = "start"
+var current_node_id: String = DEFAULT_NODE_ID
 var history: Array = []
 
 
@@ -62,7 +63,7 @@ func apply_choice(from_node_id: String, choice: Dictionary) -> void:
 
 func reset_state() -> void:
 	resources = DEFAULT_RESOURCES.duplicate()
-	current_node_id = "start"
+	current_node_id = DEFAULT_NODE_ID
 	history = []
 	_save_state()
 

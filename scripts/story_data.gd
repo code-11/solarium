@@ -5,44 +5,17 @@ extends RefCounted
 # A choice may include "effects" (resource deltas) and "requires"
 # (minimum resource levels needed for the choice to be available).
 const NODES: Dictionary = {
-	"start": {
-		"text": "The fire has burned low, and dusk settles heavy over the pines. Somewhere beyond the treeline, an owl asks its question twice and gets no answer. You are warm, for now, and that is enough to think by.",
+	"arrival": {
+		"text": "You approach the hilltop with a tired sense of satisfaction. Here in the wilderness, on the edges of civilization, is the perfect place for you to complete your studies without being disturbed. Your thoughts race ahead to the future: A tower. A place you can live and do your work, without prying eyes. A place where you can collect your notes, refine your art, and ponder the secrets of the universe.",
 		"choices": [
 			{
-				"label": "Feed the fire another log",
-				"effects": {"firewood": -1, "fatigue": -1},
-				"requires": {"firewood": 1},
-				"next": "tend_fire",
-			},
-			{
-				"label": "Read your herbs like an augur reads entrails",
-				"effects": {"herbs": -1, "health": 1},
-				"requires": {"herbs": 1},
-				"next": "study_herbs",
-			},
-			{
-				"label": "Just watch the flames",
-				"effects": {"fatigue": 1},
-				"next": "watch_flames",
+				"label": "You survey the area",
+				"next": "survey_area",
 			},
 		],
 	},
-	"tend_fire": {
-		"text": "The log catches with a small, private sound, like something exhaling. The light climbs the trunks around you and for a moment you can see how far the dark really goes.",
-		"choices": [
-			{"label": "Settle back in", "next": "start"},
-		],
-	},
-	"study_herbs": {
-		"text": "Yarrow, mullein, a curl of dried nightcap root — you turn them over, naming what you know and guessing at what you don't. Understanding, you've found, is mostly just paying attention long enough.",
-		"choices": [
-			{"label": "Set them aside", "next": "start"},
-		],
-	},
-	"watch_flames": {
-		"text": "You let your thoughts go loose and follow the flames instead — up, sideways, gone. It isn't rest, exactly, but it isn't nothing either.",
-		"choices": [
-			{"label": "Blink and come back", "next": "start"},
-		],
+	"survey_area": {
+		"text": "In the light of the setting sun, you can see both the area around you, and that some ways off into the distance. The hilltop has on it a dense [copse of trees]. The trees thin out as you get to your current spot, which you've selected as being open, and conducive to building. In your immediate area there is gravel, which transitions to an outcropping of stone, forming a small [cliff] on one side. On the other, tall grass springs up and gently descends downward until it reaches a [marshy-area]. The cries of innumerable insects fades beyond into the faint murmer of water from a small stream.",
+		"choices": [],
 	},
 }
