@@ -1,7 +1,5 @@
 extends Control
 
-const SAVE_PATH := "user://savegame.sav"
-
 @onready var title_label: Label = %TitleLabel
 @onready var subtitle_label: Label = %SubtitleLabel
 @onready var menu_box: VBoxContainer = %MenuBox
@@ -12,7 +10,7 @@ const SAVE_PATH := "user://savegame.sav"
 
 
 func _ready() -> void:
-	continue_button.disabled = not FileAccess.file_exists(SAVE_PATH)
+	continue_button.disabled = not FileAccess.file_exists(GameState.SAVE_PATH)
 	new_game_button.grab_focus()
 	_fade_in()
 
@@ -29,13 +27,12 @@ func _fade_in() -> void:
 
 
 func _on_new_game_button_pressed() -> void:
-	# TODO: point this at the first gameplay scene once it exists.
-	print("New Game pressed — no gameplay scene wired up yet.")
+	GameState.reset_state()
+	get_tree().change_scene_to_file("res://scenes/game/game_screen.tscn")
 
 
 func _on_continue_button_pressed() -> void:
-	# TODO: load SAVE_PATH once the save system exists.
-	print("Continue pressed — load %s once the save system exists." % SAVE_PATH)
+	get_tree().change_scene_to_file("res://scenes/game/game_screen.tscn")
 
 
 func _on_settings_button_pressed() -> void:

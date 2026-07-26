@@ -1,0 +1,248 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/game_screen.gd" id="Script_gamescreen"]
+[ext_resource type="Shader" path="res://shaders/dusk_sky.gdshader" id="Shader_duskysky"]
+[ext_resource type="Shader" path="res://shaders/campfire_glow.gdshader" id="Shader_campfireglow"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sky"]
+shader = ExtResource("Shader_duskysky")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fire"]
+shader = ExtResource("Shader_campfireglow")
+
+[sub_resource type="Gradient" id="Gradient_emberdot"]
+offsets = PackedFloat32Array(0, 0.4, 1)
+colors = PackedColorArray(1, 0.95, 0.75, 1, 1, 0.55, 0.15, 1, 0.5, 0.08, 0.03, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_emberdot"]
+gradient = SubResource("Gradient_emberdot")
+width = 24
+height = 24
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_embercolor"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 0.85, 0.4, 1, 1, 0.35, 0.05, 1, 0.3, 0.05, 0.02, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_embercolor"]
+gradient = SubResource("Gradient_embercolor")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_embers"]
+emission_shape = 2
+emission_box_extents = Vector3(50, 6, 1)
+direction = Vector3(0, -1, 0)
+spread = 18.0
+gravity = Vector3(0, -14, 0)
+initial_velocity_min = 25.0
+initial_velocity_max = 55.0
+angular_velocity_min = -30.0
+angular_velocity_max = 30.0
+scale_min = 0.35
+scale_max = 0.9
+turbulence_enabled = true
+turbulence_noise_strength = 1.4
+turbulence_noise_scale = 2.5
+color_ramp = SubResource("GradientTexture1D_embercolor")
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="SystemFont" id="SystemFont_body"]
+font_names = PackedStringArray("EB Garamond", "Garamond", "IM Fell English", "Georgia", "Times New Roman", "Serif")
+
+[sub_resource type="LabelSettings" id="LabelSettings_resource_name"]
+font = SubResource("SystemFont_body")
+font_size = 18
+font_color = Color(0.6, 0.56, 0.48, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_resource_value"]
+font = SubResource("SystemFont_body")
+font_size = 20
+font_color = Color(0.88, 0.7, 0.42, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.06, 0.045, 0.045, 0.82)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.24, 0.18, 0.12, 0.8)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="GameScreen" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("Script_gamescreen")
+
+[node name="SceneView" type="Control" parent="."]
+clip_contents = true
+anchor_bottom = 1.0
+offset_right = 1180.0
+
+[node name="Background" type="ColorRect" parent="SceneView"]
+material = SubResource("ShaderMaterial_sky")
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(1, 1, 1, 1)
+
+[node name="FarMountains" type="Polygon2D" parent="SceneView"]
+color = Color(0.11, 0.1, 0.16, 1)
+polygon = PackedVector2Array(0, 650, 90, 600, 190, 630, 290, 580, 390, 620, 500, 570, 610, 610, 720, 580, 830, 620, 940, 590, 1050, 615, 1180, 590, 1180, 1080, 0, 1080)
+
+[node name="NearTreeline" type="Polygon2D" parent="SceneView"]
+color = Color(0.035, 0.03, 0.045, 1)
+polygon = PackedVector2Array(0, 860, 40, 800, 80, 860, 120, 770, 160, 860, 220, 750, 280, 860, 340, 780, 400, 860, 460, 770, 500, 900, 560, 880, 620, 900, 680, 880, 740, 900, 800, 770, 860, 860, 920, 760, 980, 860, 1040, 780, 1100, 860, 1140, 800, 1180, 850, 1180, 1080, 0, 1080)
+
+[node name="CampfireGlow" type="ColorRect" parent="SceneView"]
+material = SubResource("ShaderMaterial_fire")
+offset_left = 420.0
+offset_top = 650.0
+offset_right = 880.0
+offset_bottom = 1110.0
+color = Color(1, 1, 1, 1)
+
+[node name="CampfireLogs" type="Polygon2D" parent="SceneView"]
+color = Color(0.05, 0.035, 0.03, 1)
+polygon = PackedVector2Array(610, 885, 630, 860, 650, 875, 670, 858, 690, 885, 650, 892)
+
+[node name="WizardSilhouette" type="Polygon2D" parent="SceneView"]
+color = Color(0.02, 0.015, 0.02, 1)
+polygon = PackedVector2Array(520, 880, 475, 870, 470, 820, 490, 790, 500, 785, 502, 780, 498, 772, 505, 730, 520, 705, 535, 730, 542, 772, 538, 780, 540, 785, 550, 790, 570, 820, 565, 870)
+
+[node name="Embers" type="GPUParticles2D" parent="SceneView"]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(650, 860)
+amount = 28
+lifetime = 2.6
+preprocess = 1.5
+process_material = SubResource("ParticleProcessMaterial_embers")
+texture = SubResource("GradientTexture2D_emberdot")
+
+[node name="RightColumn" type="VBoxContainer" parent="."]
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1180.0
+theme_override_constants/separation = 0
+
+[node name="ResourceSidebar" type="PanelContainer" parent="RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.38
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="RightColumn/ResourceSidebar"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="Grid" type="GridContainer" parent="RightColumn/ResourceSidebar/Margin"]
+layout_mode = 2
+columns = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+
+[node name="FirewoodLabel" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+layout_mode = 2
+text = "Firewood"
+label_settings = SubResource("LabelSettings_resource_name")
+
+[node name="FirewoodValue" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "3"
+label_settings = SubResource("LabelSettings_resource_value")
+
+[node name="FoodLabel" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+layout_mode = 2
+text = "Food"
+label_settings = SubResource("LabelSettings_resource_name")
+
+[node name="FoodValue" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "3"
+label_settings = SubResource("LabelSettings_resource_value")
+
+[node name="HealthLabel" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+layout_mode = 2
+text = "Health"
+label_settings = SubResource("LabelSettings_resource_name")
+
+[node name="HealthValue" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "5"
+label_settings = SubResource("LabelSettings_resource_value")
+
+[node name="FatigueLabel" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+layout_mode = 2
+text = "Fatigue"
+label_settings = SubResource("LabelSettings_resource_name")
+
+[node name="FatigueValue" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "0"
+label_settings = SubResource("LabelSettings_resource_value")
+
+[node name="HerbsLabel" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+layout_mode = 2
+text = "Herbs"
+label_settings = SubResource("LabelSettings_resource_name")
+
+[node name="HerbsValue" type="Label" parent="RightColumn/ResourceSidebar/Margin/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 2
+text = "1"
+label_settings = SubResource("LabelSettings_resource_value")
+
+[node name="NarrationPanel" type="PanelContainer" parent="RightColumn"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.62
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="Margin" type="MarginContainer" parent="RightColumn/NarrationPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Layout" type="VBoxContainer" parent="RightColumn/NarrationPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="NarrationText" type="RichTextLabel" parent="RightColumn/NarrationPanel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = false
+scroll_active = true
+autowrap_mode = 3
+theme_override_colors/default_color = Color(0.85, 0.8, 0.7, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_body")
+theme_override_font_sizes/normal_font_size = 20
+text = "..."
+
+[node name="ChoiceList" type="VBoxContainer" parent="RightColumn/NarrationPanel/Margin/Layout"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
