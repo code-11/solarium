@@ -15,7 +15,7 @@ const NODES: Dictionary = {
 		],
 	},
 	"survey_area": {
-		"text": "In the light of the setting sun, you can see both the area around you, and that some ways off into the distance. The hilltop has on it a dense [copse of trees]. The trees thin out as you get to your current spot, which you've selected as being open, and conducive to building. In your immediate area there is gravel, which transitions to an outcropping of stone, forming a small [cliff] on one side. On the other, tall grass springs up and gently descends downward until it reaches a [marshy-area]. The cries of innumerable insects fades beyond into the faint murmer of water from a small stream.",
+		"text": "In the light of the setting sun, you can see both the area around you, and that some ways off into the distance. The hilltop has on it a dense [copse of trees]. The trees thin out as you get to your current spot, which you've selected as being open, and conducive to building. In your immediate area, there's a [flat area of gravel], which might make a good foundation..., transitioning to an outcropping of stone that forms a small [cliff] on one side. On the other, tall grass springs up and gently descends downward until it reaches a [marshy-area]. The cries of innumerable insects fades beyond into the faint murmer of water from a small [stream].",
 		"choices": [],
 	},
 }

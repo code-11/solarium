@@ -1,9 +1,12 @@
 extends Control
 
 const StoryData := preload("res://scripts/story_data.gd")
+const PoiData := preload("res://scripts/poi_data.gd")
 
 @onready var narration_text: RichTextLabel = %NarrationText
 @onready var choice_list: VBoxContainer = %ChoiceList
+@onready var poi_list: VBoxContainer = %PoiList
+@onready var debug_slug_label: Label = %DebugSlugLabel
 
 @onready var resource_value_labels: Dictionary = {
 	"firewood": %FirewoodValue,
@@ -13,6 +16,8 @@ const StoryData := preload("res://scripts/story_data.gd")
 	"herbs": %HerbsValue,
 }
 
+var _poi_font := _make_poi_font()
+
 var _button_style_normal := _make_button_style(Color(0.086, 0.063, 0.047, 0.85), Color(0.32, 0.22, 0.12, 0.9))
 var _button_style_hover := _make_button_style(Color(0.13, 0.09, 0.06, 0.92), Color(0.78, 0.47, 0.18, 1.0))
 var _button_style_pressed := _make_button_style(Color(0.06, 0.045, 0.03, 0.9), Color(0.5, 0.32, 0.14, 0.9))
@@ -21,7 +26,9 @@ var _button_style_disabled := _make_button_style(Color(0.06, 0.055, 0.05, 0.4), 
 
 func _ready() -> void:
 	GameState.resource_changed.connect(_on_resource_changed)
+	GameState.poi_discovered.connect(_on_poi_discovered)
 	_refresh_all_resources()
+	_refresh_poi_list()
 	_render_node(GameState.current_node_id)
 
 
@@ -38,13 +45,59 @@ func _on_resource_changed(resource_name: String, value: int) -> void:
 
 func _render_node(node_id: String) -> void:
 	var node: Dictionary = StoryData.NODES.get(node_id, {})
-	narration_text.text = node.get("text", "...")
+	var raw_text: String = node.get("text", "...")
+	_discover_pois_in_text(raw_text)
+	narration_text.text = _style_poi_text(raw_text)
 
 	for child in choice_list.get_children():
 		child.queue_free()
 
 	for choice in node.get("choices", []):
 		choice_list.add_child(_build_choice_button(choice))
+
+	# TODO(temporary debug scaffolding): remove this slug readout before ship.
+	debug_slug_label.text = "[debug] node: %s" % node_id
+
+
+func _discover_pois_in_text(text: String) -> void:
+	for key in PoiData.POINTS.keys():
+		if text.contains("[%s]" % key):
+			GameState.discover_poi(key)
+
+
+func _style_poi_text(text: String) -> String:
+	for key in PoiData.POINTS.keys():
+		var color: Color = PoiData.POINTS[key]["color"]
+		text = text.replace("[%s]" % key, "[color=#%s]%s[/color]" % [color.to_html(false), key])
+	return text
+
+
+func _on_poi_discovered(_poi_key: String) -> void:
+	_refresh_poi_list()
+
+
+func _refresh_poi_list() -> void:
+	for child in poi_list.get_children():
+		child.queue_free()
+
+	for key in GameState.discovered_pois:
+		var entry: Dictionary = PoiData.POINTS.get(key, {})
+		var label := Label.new()
+		label.text = entry.get("label", key)
+
+		var settings := LabelSettings.new()
+		settings.font = _poi_font
+		settings.font_size = 18
+		settings.font_color = entry.get("color", Color.WHITE)
+		label.label_settings = settings
+
+		poi_list.add_child(label)
+
+
+func _make_poi_font() -> SystemFont:
+	var font := SystemFont.new()
+	font.font_names = PackedStringArray(["EB Garamond", "Garamond", "IM Fell English", "Georgia", "Times New Roman", "Serif"])
+	return font
 
 
 func _build_choice_button(choice: Dictionary) -> Button:
@@ -83,8 +136,13 @@ func _missing_resources_text(requires: Dictionary) -> String:
 
 
 func _on_choice_pressed(choice: Dictionary) -> void:
+	SfxPlayer.play_page_turn()
 	GameState.apply_choice(GameState.current_node_id, choice)
 	_render_node(GameState.current_node_id)
+
+
+func _on_menu_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://scenes/main_menu/main_menu.tscn")
 
 
 func _make_button_style(bg: Color, border: Color) -> StyleBoxFlat:

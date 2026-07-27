@@ -2,6 +2,7 @@ extends Node
 
 signal resource_changed(resource_name: String, value: int)
 signal node_changed(node_id: String)
+signal poi_discovered(poi_key: String)
 
 const SAVE_PATH := "res://savegame.json"
 const DEFAULT_NODE_ID := "arrival"
@@ -25,6 +26,7 @@ var max_resources: Dictionary = {
 var resources: Dictionary = DEFAULT_RESOURCES.duplicate()
 var current_node_id: String = DEFAULT_NODE_ID
 var history: Array = []
+var discovered_pois: Array = []
 
 
 func _ready() -> void:
@@ -36,6 +38,14 @@ func meets_requirements(requires: Dictionary) -> bool:
 		if resources.get(key, 0) < requires[key]:
 			return false
 	return true
+
+
+func discover_poi(poi_key: String) -> void:
+	if poi_key in discovered_pois:
+		return
+	discovered_pois.append(poi_key)
+	poi_discovered.emit(poi_key)
+	_save_state()
 
 
 # Applies a chosen story option: adjusts resources, moves to the next node,
@@ -65,6 +75,7 @@ func reset_state() -> void:
 	resources = DEFAULT_RESOURCES.duplicate()
 	current_node_id = DEFAULT_NODE_ID
 	history = []
+	discovered_pois = []
 	_save_state()
 
 
@@ -89,6 +100,8 @@ func _load_state() -> void:
 		current_node_id = str(data["current_node"])
 	if data.has("history") and typeof(data["history"]) == TYPE_ARRAY:
 		history = data["history"]
+	if data.has("discovered_pois") and typeof(data["discovered_pois"]) == TYPE_ARRAY:
+		discovered_pois = data["discovered_pois"]
 
 
 func _save_state() -> void:
@@ -96,6 +109,7 @@ func _save_state() -> void:
 		"current_node": current_node_id,
 		"resources": resources,
 		"history": history,
+		"discovered_pois": discovered_pois,
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file == null:
